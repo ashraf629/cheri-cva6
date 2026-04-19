@@ -1,3 +1,31 @@
+# CHERI-CVA6 FORMAL VERIFICATION TEMPLATE
+This is a template for formal on cheri-cva6. It is a fork of the [cap limited cheri-cva6 repo](https://github.com/Capabilities-Limited/cheri-cva6).
+
+The formal infra is under `verif/formal`. It has a Makefile, a script to process filelists, a basic (minimal) configuration of CVA6, a verify.tcl file and a formal top.
+
+To make a private fork of this template:
+1. Make a new empty repo, with no README, LICENSE, .gitignore or anything else
+2. Clone your empty repo and `cd <repo>`
+3. Add this template repo as a remote: `git remote add template https://github.com/OX-FV/cheri-cva6-fv-template`
+4. Pull it: `git pull template`
+5. Set your main main to be the main of this template: `git branch --force main template/main`
+6. Checkout main: `git checkout main`
+7. Push your new main to github: `git push origin main:main`
+
+Now you have a private fork of this repo on which you can work. I suggest you do the following:
+1. Check this opens in Jasper by
+   1. Cloning the subrepos for cache and whatnot: `git submodule update --init --recursive`
+   2. `cd verif/formal`
+   3. `make jg` This should open CVA6 in Jasper
+2. Check out the initial configuration in `verif/formal/formal_config_pkg.sv` and see if you want to tweak it
+3. Check out the assumptions in `verif/formal/top/formal_top.sv` and `verif/formal/verify.tcl`
+
+Then start writing properties in `verif/formal/top/formal_top.sv`.
+
+As your project grows you may wish to change the structure of things, which you are absolutely welcome to do.
+
+I (Louis-Emile) will be happy to help either by email or, (if I did something wrong, which is likely), you can open an issue in this repo.
+
 # CVA6 RISC-V CPU [![Build Status](https://github.com/openhwgroup/cva6/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/openhwgroup/cva6/actions/workflows/ci.yml) [![CVA6 dashboard](https://riscv-ci.pages.thales-invia.fr/dashboard/badge_master.svg)](https://riscv-ci.pages.thales-invia.fr/dashboard/dashboard_cva6.html) [![Documentation Status](https://readthedocs.com/projects/openhw-group-cva6-user-manual/badge/?version=latest)](https://docs.openhwgroup.org/projects/cva6-user-manual/?badge=latest) [![GitHub release](https://img.shields.io/github/release/openhwgroup/cva6?include_prereleases=&sort=semver&color=blue)](https://github.com/openhwgroup/cva6/releases/)
 
 CVA6 is a 6-stage, single-issue, in-order CPU which implements the 64-bit RISC-V instruction set. It fully implements I, M, A and C extensions as specified in Volume I: User-Level ISA V 2.3 as well as the draft privilege extension 1.10. It implements three privilege levels M, S, U to fully support a Unix-like operating system. Furthermore, it is compliant to the draft external debug spec 0.13.
@@ -20,7 +48,7 @@ Throughout all build and simulations scripts executions, you can use the environ
 - if left undefined, `NUM_JOBS` will default to 1, resulting in a sequential execution
 of `make` jobs;
 - when setting `NUM_JOBS` to an explicit value, it is recommended not to exceed 2/3 of
-the total number of virtual cores available on your system.    
+the total number of virtual cores available on your system.
 
 1. Checkout the repository and initialize all submodules.
 ```sh
