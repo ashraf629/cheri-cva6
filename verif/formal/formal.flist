@@ -1,0 +1,3 @@
+-F ../../core/Flist.cva6
+top/formal_top.sv
++incdir+top/
